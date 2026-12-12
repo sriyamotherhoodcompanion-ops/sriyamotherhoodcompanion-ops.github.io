@@ -6,6 +6,7 @@
 <title>SRIYA: Pregnancy Tracker Week by Week &amp; Baby App</title>
 <meta name="description" content="SRIYA is a free pregnancy tracker and baby app: follow your pregnancy week by week, count kicks, time contractions, keep a journal and create a baby book. No ads. 10 languages.">
 <link rel="canonical" href="https://sriya.app/">
+<meta name="theme-color" content="#183D34">
 <meta property="og:title" content="SRIYA: Pregnancy &amp; Baby App">
 <meta property="og:description" content="Pregnancy tracker week by week, kick counter, journal, baby book and a kind community of mothers. No ads, ever.">
 <meta property="og:image" content="https://sriya.app/og-image.png">
@@ -35,325 +36,257 @@
 <link rel="apple-touch-icon" href="sriya_icon_512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* SRIYA app colours */
-  :root {
-    --navy: #173753;     /* page background */
-    --steel: #8DA9C4;    /* card shade, buttons */
-    --white: #FFFFFF;    /* cards */
-    --black: #111111;    /* text on cards */
-    --red: #E60000;      /* icons and small highlights */
-    --pink: #E91E63;     /* heart */
-    --violet: #9B5DE5;   /* SRIYA accent */
+  :root{--green:#183D34;--green2:#21503f;--orange:#FC700E;--pink:#FF66C4;--beige:#FBF7EE;--ink:#183D34}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Poppins,Arial,sans-serif;color:var(--ink);background:#fff}
+  a{color:inherit}
+  .serif{font-family:Lora,Georgia,serif}
+
+  /* ---------- top bar ---------- */
+  .nav{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;
+       justify-content:space-between;padding:18px 5vw}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:48px;height:48px}
+  .brand span{color:var(--orange);font-weight:700;font-size:22px;letter-spacing:4px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .nav nav a{color:#fff;text-decoration:none;font-weight:600;margin-left:26px;font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .nav nav a.btn{background:var(--orange);padding:10px 20px;border-radius:30px;text-shadow:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100vh;background:url(hero.webp) left top/cover no-repeat;
+        display:flex;align-items:center;justify-content:flex-end}
+  .hero::before{content:"";position:absolute;inset:0;
+        background:linear-gradient(90deg,rgba(24,61,52,0) 25%,rgba(24,61,52,.55) 55%,rgba(24,61,52,.92) 100%)}
+  .hero .txt{position:absolute;top:0;bottom:0;right:6vw;width:min(560px,44vw);color:#fff}
+  .hero .upper{position:absolute;top:24%;left:0;right:0}
+  .hero h1{font-size:clamp(48px,6.4vw,92px);line-height:1.02;margin:0 0 18px;font-weight:700;
+        color:var(--orange);text-shadow:0 2px 14px rgba(0,0,0,.55)}
+  .hero p{font-size:19px;line-height:1.6;margin:0 0 28px;opacity:.95}
+  /* "Your Motherhood Companion" sits at the lady's hip level */
+  .hero .partner{position:absolute;top:72%;left:0;right:-4vw;font-size:clamp(40px,4.6vw,68px);
+        font-weight:600;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);line-height:1.15}
+  .play{display:inline-flex;align-items:center;gap:12px;background:var(--orange);color:#fff;text-decoration:none;
+        padding:14px 28px;border-radius:40px;font-weight:700;font-size:17px;border:2px solid #fff}
+  .play svg{width:22px;height:22px}
+
+  /* ---------- intro ---------- */
+  .intro{background:var(--beige);padding:90px 6vw;text-align:center}
+  .kicker{color:var(--orange);font-weight:700;letter-spacing:3px;font-size:13px;text-transform:uppercase}
+  h2{font-size:clamp(32px,4vw,52px);margin:10px 0 18px;font-weight:600;line-height:1.15}
+  .intro p{max-width:760px;margin:0 auto;font-size:18px;line-height:1.75}
+  .stats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:40px}
+  .stat{background:#fff;border:2px solid var(--green);border-radius:20px;padding:18px 28px;min-width:170px}
+  .stat b{display:block;font-family:Lora,serif;font-size:30px;color:var(--orange)}
+
+  /* ---------- swipe cards ---------- */
+  .cards{padding:90px 0 70px;background:#fff}
+  .cards .head{padding:0 6vw;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .arrows button{width:50px;height:50px;border-radius:50%;border:2px solid var(--green);background:#fff;
+        color:var(--green);font-size:22px;cursor:pointer;margin-left:8px}
+  .arrows button:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+  .track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 6vw 20px;scroll-padding-left:6vw;
+        scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .track::-webkit-scrollbar{display:none}
+  .card{flex:0 0 min(380px,82vw);scroll-snap-align:start;border-radius:24px;overflow:hidden;background:#fff;
+        border:2px solid var(--green);box-shadow:0 10px 30px rgba(24,61,52,.12)}
+  .card img{width:100%;height:240px;object-fit:cover;display:block}
+  .card .body{padding:22px 24px 26px}
+  .tag{display:inline-block;background:var(--orange);color:#fff;font-size:12px;font-weight:700;
+        padding:5px 12px;border-radius:20px;letter-spacing:1px}
+  .card h3{font-family:Lora,serif;font-size:26px;margin:12px 0 8px}
+  .card p{margin:0;line-height:1.65;font-size:15px}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .dots i{width:10px;height:10px;border-radius:50%;background:#cfd8d4;transition:.3s}
+  .dots i.on{background:var(--orange);width:26px;border-radius:6px}
+
+
+  /* ---------- plans ---------- */
+  .plans-sec{background:var(--beige);padding:90px 6vw}
+  .plans-sec .center{text-align:center}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px;max-width:1150px;margin:36px auto 0}
+  .plan{background:#fff;border:2px solid var(--green);border-radius:24px;padding:28px 24px}
+  .plan h3{font-family:Lora,serif;font-size:28px;margin:0}
+  .plan .tl{font-size:14px;margin:4px 0 14px;opacity:.85}
+  .price{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:14px;padding:6px 16px;border-radius:30px;margin-bottom:14px}
+  .plan ul{list-style:none;padding:0;margin:0}
+  .plan li{padding:5px 0;font-size:15px;display:flex;gap:10px}
+  .plan li::before{content:"✓";color:var(--orange);font-weight:700;flex-shrink:0}
+  .note{text-align:center;font-size:14px;margin-top:22px}
+  .steps-card{max-width:760px;margin:50px auto 0;background:#fff;border:2px solid var(--green);border-radius:24px;padding:28px}
+  .steps-card h3{font-family:Lora,serif;font-size:26px;margin:0 0 16px}
+  .steps{list-style:none;padding:0;margin:0;counter-reset:s}
+  .steps li{counter-increment:s;display:flex;gap:14px;margin-bottom:14px;align-items:flex-start;line-height:1.6}
+  .steps li::before{content:counter(s);flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--orange);
+        border:2px solid #fff;box-shadow:0 0 0 1.5px var(--orange);color:#fff;font-weight:700;font-size:14px;
+        display:flex;align-items:center;justify-content:center}
+  .disclaimer{max-width:760px;margin:26px auto 0;background:#fff;border-left:6px solid var(--orange);border-radius:14px;padding:18px 22px;font-size:15px;line-height:1.6}
+
+  /* ---------- download band ---------- */
+  .band{background:var(--green);color:#fff;padding:80px 6vw;display:flex;align-items:center;
+        justify-content:center;gap:60px;flex-wrap:wrap}
+  .band .phone{width:250px;border-radius:34px;border:8px solid #0d2620;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .band .t{max-width:480px}
+  .band h2{color:#fff}
+  .band p{line-height:1.7;font-size:17px;opacity:.92;margin:0 0 28px}
+
+  /* ---------- footer ---------- */
+  footer{background:#11302a;color:#dfe8e4;padding:50px 6vw 30px;font-size:14px}
+  .fgrid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+  footer a{color:#fff;text-decoration:none;display:block;margin:8px 0}
+  footer a:hover{color:var(--orange)}
+  footer h4{color:var(--orange);margin:0 0 10px;letter-spacing:2px;font-size:13px}
+  .copy{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:20px;text-align:center;opacity:.8}
+
+  /* ---------- phones ---------- */
+  @media (max-width:760px){
+    .nav nav a:not(.btn){display:none}
+    .hero{align-items:flex-end;justify-content:center;background-position:20% center}
+    .hero::before{background:linear-gradient(180deg,rgba(24,61,52,0) 30%,rgba(24,61,52,.7) 60%,rgba(24,61,52,.97) 100%)}
+    .hero .txt{left:0;right:0;width:auto;text-align:center;padding:0 7vw}
+    .hero .upper{top:auto;bottom:21%}
+    .hero .partner{top:auto;bottom:5%;right:0;font-size:38px}
+    .arrows{display:none}
+    .stats{gap:10px;flex-wrap:nowrap}
+    .stat{min-width:0;flex:1;padding:14px 6px;font-size:13px}
+    .stat b{font-size:24px}
+    .band{gap:36px;text-align:center}
   }
-  * { box-sizing: border-box; }
-  html { background: var(--navy); }
-  body {
-    margin: 0;
-    font-family: 'Poppins', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-    background: var(--navy);
-    color: var(--white);
-    line-height: 1.6;
-  }
-  header {
-    text-align: center;
-    padding: 56px 20px 16px;
-  }
-  .logo {
-    display: block;
-    width: 140px;
-    height: 140px;
-    margin: 0 auto 18px;
-    border-radius: 28px;
-  }
-  .wordmark {
-    margin: 0;
-    font-size: 2.6rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-  }
-  .wordmark .heart { color: var(--pink); }
-  header .sub {
-    margin: 4px 0 0;
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: var(--white);
-  }
-  header .intro {
-    max-width: 620px;
-    margin: 20px auto 0;
-    font-size: 1rem;
-  }
-  main {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 24px 20px 48px;
-  }
-  h2.section {
-    font-size: 1.35rem;
-    font-weight: 700;
-    margin: 40px 0 8px;
-  }
-  /* White card with the steel-blue shade block, like the app */
-  .card {
-    background: var(--white);
-    color: var(--black);
-    border-radius: 20px;
-    box-shadow: -8px -8px 0 var(--steel);
-    margin: 8px 0 0 8px;
-    padding: 26px 22px;
-  }
-  .plans {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 28px;
-    margin-top: 16px;
-  }
-  .plan { display: flex; flex-direction: column; }
-  .plan h3 {
-    margin: 0;
-    font-size: 1.25rem;
-    color: var(--navy);
-  }
-  .plan .tagline {
-    font-size: 0.88rem;
-    color: var(--navy);
-    opacity: 0.8;
-    margin-bottom: 12px;
-    min-height: 3.3em;
-  }
-  .plan .price {
-    display: inline-block;
-    align-self: flex-start;
-    background: var(--steel);
-    color: var(--white);
-    border: 2px solid var(--white);
-    box-shadow: 0 0 0 1.5px var(--steel);
-    font-weight: 700;
-    font-size: 0.9rem;
-    padding: 6px 16px;
-    border-radius: 30px;
-    margin-bottom: 14px;
-  }
-  .plan ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .plan li {
-    padding: 5px 0;
-    font-size: 0.93rem;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-  .plan li::before {
-    content: "✓";
-    color: var(--violet);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .note {
-    margin-top: 20px;
-    font-size: 0.9rem;
-    color: var(--white);
-  }
-  .steps {
-    list-style: none;
-    padding: 0;
-    margin: 4px 0 0;
-    counter-reset: step;
-  }
-  .steps li {
-    counter-increment: step;
-    display: flex;
-    gap: 14px;
-    margin-bottom: 14px;
-    align-items: flex-start;
-  }
-  .steps li:last-child { margin-bottom: 0; }
-  .steps li::before {
-    content: counter(step);
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--violet);
-    border: 2px solid var(--white);
-    box-shadow: 0 0 0 1.5px var(--violet);
-    color: var(--white);
-    font-size: 0.85rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .steps p { margin: 2px 0 0; }
-  .disclaimer {
-    margin: 40px 0 0 8px;
-    background: var(--white);
-    color: var(--black);
-    border-radius: 20px;
-    box-shadow: -8px -8px 0 var(--steel);
-    padding: 18px 22px;
-    font-size: 0.9rem;
-  }
-  /* Small violet capsule on the Premium card */
-  .badge {
-    display: inline-block;
-    background: var(--violet);
-    color: var(--white);
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 3px 12px;
-    border-radius: 20px;
-    margin-left: 8px;
-    vertical-align: middle;
-  }
-  /* App screenshots: side by side, swipe sideways on phones */
-  .shots {
-    display: flex;
-    gap: 18px;
-    overflow-x: auto;
-    padding: 12px 0 14px;
-    scroll-snap-type: x mandatory;
-  }
-  .shots img {
-    flex: 0 0 auto;
-    width: 220px;
-    height: auto;
-    border-radius: 18px;
-    scroll-snap-align: start;
-  }
-  @media (min-width: 960px) {
-    .shots { justify-content: space-between; overflow-x: visible; }
-    .shots img { width: 23%; }
-  }
-  footer {
-    text-align: center;
-    padding: 8px 20px 48px;
-    font-size: 0.88rem;
-  }
-  footer a {
-    color: var(--white);
-    font-weight: 600;
-    text-decoration-color: var(--steel);
-    text-underline-offset: 3px;
-  }
-  .card a {
-    color: var(--navy);
-    font-weight: 600;
-    text-decoration-color: var(--red);
-    text-underline-offset: 3px;
-  }
-  .play-badge { display: inline-block; margin-top: 18px; }
-  .play-badge img { height: 80px; width: auto; }
 </style>
 </head>
 <body>
 
-<header>
-  <img class="logo" src="sriya_icon_512.png" alt="SRIYA logo" width="140" height="140">
-  <h1 class="wordmark">SRIYA</h1>
-  <p class="sub">Your pregnancy, week by week</p>
-  <p class="intro">A gentle companion for your pregnancy: follow your baby week by week, keep track of your health, write your journal, and share the journey with other mothers.</p>
-  <p class="intro">Inside SRIYA: a week-by-week pregnancy tracker, your baby's size each week, a kick counter, a contraction timer, a hospital bag checklist, a journal with reminders, and a keepsake baby book, in 10 languages.</p>
-  <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.wkbmpf.sriya" target="_blank" rel="noopener">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play">
-  </a>
+<header class="nav">
+  <a class="brand" href="#top"><img src="logo-circle.png" alt="SRIYA logo"><span>SRIYA</span></a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#plans">Plans</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.wkbmpf.sriya">Download</a>
+  </nav>
 </header>
 
-<main>
-  <h2 class="section">See SRIYA</h2>
-  <div class="shots">
-    <img src="screen-home.jpg" alt="SRIYA home screen: your pregnancy week by week" width="540" height="1080" loading="lazy">
-    <img src="screen-tracker.jpg" alt="SRIYA pregnancy tracker with week, appointment and progress" width="540" height="1080" loading="lazy">
-    <img src="screen-baby-size.jpg" alt="SRIYA baby size this week: length and weight" width="540" height="1080" loading="lazy">
-    <img src="screen-baby-book.jpg" alt="SRIYA baby book: birth story, family tree, milestones and photos" width="540" height="1080" loading="lazy">
+<section class="hero" id="top">
+  <div class="txt">
+    <div class="upper">
+      <h1 class="serif">“I'm pregnant”</h1>
+      <p>SRIYA walks with you week by week – your baby, your body, your journal and your memories, in 10 languages.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.wkbmpf.sriya">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M4 2.5v19l10-9.5L4 2.5zm11.4 8.2 2.9-2.8L6.6 1.3l8.8 9.4zm0 2.6-8.8 9.4 11.7-6.6-2.9-2.8zm6.1-2.4-2.4-1.4-3 2.9 3 2.9 2.4-1.4c.8-.5.8-1.7 0-3z"/></svg>
+        Get it on Google Play
+      </a>
+    </div>
+    <div class="partner serif">Your Motherhood Companion</div>
   </div>
+</section>
 
-  <h2 class="section">Plans</h2>
+<section class="intro" id="about">
+  <div class="kicker">Made with love</div>
+  <h2 class="serif">A gentle companion for every mother</h2>
+  <p>Follow your baby week by week, count kicks, time contractions, pack your hospital bag, write your journal and keep a keepsake baby book – all in one calm, simple app.</p>
+  <div class="stats">
+    <div class="stat"><b>10</b>languages</div>
+    <div class="stat"><b>40</b>weeks, week by week</div>
+    <div class="stat"><b>Free</b>to start</div>
+  </div>
+</section>
+
+<section class="cards" id="features">
+  <div class="head">
+    <div><div class="kicker">Swipe and see</div><h2 class="serif" style="margin-bottom:0">Everything in one place</h2></div>
+    <div class="arrows"><button aria-label="Back" onclick="go(-1)">‹</button><button aria-label="Next" onclick="go(1)">›</button></div>
+  </div>
+  <div class="track" id="track">
+    <div class="card"><img src="card-home.jpg" alt="Pregnant mother smiling in the street" style="object-position:50% 30%"><div class="body"><span class="tag">HOME</span>
+      <h3>Your week, every day</h3><p>See your week, your due-date countdown, a daily quote and a weekly tip the moment you open SRIYA.</p></div></div>
+    <div class="card"><img src="card-free.jpg" alt="Pregnant mother on a red chair" style="object-position:65% 40%"><div class="body"><span class="tag">FREE</span>
+      <h3>Track your pregnancy</h3><p>Pregnancy tracker, weight and water trackers, kick counter, contraction timer, journal, reminders and hospital bag.</p></div></div>
+    <div class="card"><img src="card-paid.jpg" alt="Pregnant mothers on exercise balls"><div class="body"><span class="tag">PAID</span>
+      <h3>Feel your best</h3><p>Sleep and mood charts, baby size, fetal movement charts, personalised meal plans, AI daily advice and soft music.</p></div></div>
+    <div class="card"><img src="card-premium.jpg" alt="Two pregnant mothers holding flowers"><div class="body"><span class="tag">PREMIUM</span>
+      <h3>Keep the memories</h3><p>Words for My Baby, a keepsake Baby Book, 3D baby growth and a friendly chat with other mothers.</p></div></div>
+    <div class="card"><img src="card-profile.jpg" alt="Pregnant mother in a garden" style="object-position:72% 40%"><div class="body"><span class="tag">FOR EVERY MOTHER</span>
+      <h3>In your language</h3><p>සිංහල, English, Español, Français, Deutsch, Русский, العربية, हिन्दी, 中文 and 日本語.</p></div></div>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section class="plans-sec" id="plans">
+  <div class="center"><div class="kicker">Plans</div><h2 class="serif">Free to start, more when you need it</h2></div>
   <div class="plans">
-
-    <div class="card plan">
-      <h3>Free</h3>
-      <div class="tagline">Essential features for your journey</div>
-      <span class="price">Free</span>
-      <ul>
-        <li>Pregnancy Tracker</li>
-        <li>Water &amp; Symptom Tracking</li>
-        <li>Kick Counter</li>
-        <li>Journal &amp; Reminders</li>
-        <li>Special Days Calendar</li>
-        <li>Weight Tracker</li>
-        <li>Contraction Timer</li>
-        <li>Partner Mode</li>
-        <li>My Contacts: up to 25 important numbers with photos</li>
-        <li>Emergency alert to 3 starred contacts, with your location</li>
-        <li>9 languages</li>
-      </ul>
-    </div>
-
-    <div class="card plan">
-      <h3>Paid</h3>
-      <div class="tagline">Advanced features for your journey</div>
-      <span class="price">Monthly, Annual or Lifetime</span>
-      <ul>
-        <li>Everything in Free plan</li>
-        <li>Blood Pressure &amp; Blood Sugar Tracking</li>
-        <li>Sleep Tracker &amp; Mood Chart</li>
-        <li>Personalized Meal Plans</li>
-        <li>AI Daily Advice</li>
-        <li>Baby Size &amp; Fetal Movement Charts</li>
-        <li>Medical Records Storage</li>
-        <li>Journal PDF Export</li>
-        <li>Share Milestones</li>
-        <li>Background Music</li>
-        <li>Choice of Reminder Sounds</li>
-        <li>Birth Certificate Guide</li>
-      </ul>
-    </div>
-
-    <div class="card plan">
-      <h3>Premium <span class="badge">All features</span></h3>
-      <div class="tagline">Every feature for your journey</div>
-      <span class="price">Monthly, Annual or Lifetime</span>
-      <ul>
-        <li>Everything in Free and Paid plans</li>
-        <li>Dark Mode</li>
-        <li>AI Q&amp;A</li>
-        <li>Chat with Mothers</li>
-        <li>3D Baby Growth Viewer</li>
-        <li>Upload Your Own Background Music</li>
-        <li>Export Medical Reports as PDF</li>
-        <li>Words for My Baby: letters, poems and prayers as a keepsake PDF</li>
-        <li>Baby Book (Premium Lifetime): birth story, family tree, milestones and monthly photos</li>
-      </ul>
-    </div>
-
+    <div class="plan"><h3>Free</h3><div class="tl">Essential features for your journey</div><span class="price">Free</span>
+      <ul><li>Pregnancy Tracker</li><li>Water &amp; Symptom Tracking</li><li>Kick Counter</li><li>Journal &amp; Reminders</li>
+      <li>Special Days Calendar</li><li>Weight Tracker</li><li>Contraction Timer</li><li>Partner Mode</li>
+      <li>My Contacts: up to 25 important numbers with photos</li><li>Emergency alert to 3 starred contacts, with your location</li>
+      <li>10 languages</li></ul></div>
+    <div class="plan"><h3>Paid</h3><div class="tl">Advanced features for your journey</div><span class="price">Monthly, Annual or Lifetime</span>
+      <ul><li>Everything in Free plan</li><li>Blood Pressure &amp; Blood Sugar Tracking</li><li>Sleep Tracker &amp; Mood Chart</li>
+      <li>Personalized Meal Plans</li><li>AI Daily Advice</li><li>Baby Size &amp; Fetal Movement Charts</li><li>Medical Records Storage</li>
+      <li>Journal PDF Export</li><li>Share Milestones</li><li>Background Music</li><li>Choice of Reminder Sounds</li><li>Birth Certificate Guide</li></ul></div>
+    <div class="plan"><h3>Premium</h3><div class="tl">Every feature for your journey</div><span class="price">Monthly, Annual or Lifetime</span>
+      <ul><li>Everything in Free and Paid plans</li><li>Dark Mode</li><li>AI Q&amp;A</li><li>Chat with Mothers</li><li>3D Baby Growth Viewer</li>
+      <li>Upload Your Own Background Music</li><li>Export Medical Reports as PDF</li>
+      <li>Words for My Baby: letters, poems and prayers as a keepsake PDF</li>
+      <li>Baby Book (Premium Lifetime): birth story, family tree, milestones and monthly photos</li></ul></div>
   </div>
   <p class="note">Prices are shown in your own currency in the app and on Google Play.</p>
-
-  <h2 class="section">How to Upgrade</h2>
-  <div class="card">
+  <div class="steps-card"><h3>How to upgrade</h3>
     <ol class="steps">
-      <li><p>Open the SRIYA app and go to the <strong>Plans</strong> screen.</p></li>
-      <li><p>Choose Paid or Premium, and Monthly, Annual or Lifetime.</p></li>
-      <li><p>Pay securely with <strong>Google Play</strong>. Your plan unlocks straight away.</p></li>
-      <li><p>Manage or cancel a subscription any time in Google Play under <strong>Payments &amp; subscriptions</strong>.</p></li>
-    </ol>
-  </div>
+      <li><span>Open SRIYA and tap a plan in <strong>Your Plan</strong> on the Home screen.</span></li>
+      <li><span>Choose Paid or Premium, and Monthly, Annual or Lifetime.</span></li>
+      <li><span>Pay securely with <strong>Google Play</strong>. Your plan unlocks straight away.</span></li>
+      <li><span>Manage or cancel a subscription any time in Google Play under <strong>Payments &amp; subscriptions</strong>.</span></li>
+    </ol></div>
+  <div class="disclaimer"><strong>Important:</strong> SRIYA is not a medical device and does not give medical advice. Always talk to your doctor or midwife about your health and your pregnancy.</div>
+</section>
 
-  <div class="disclaimer">
-    <strong>Important:</strong> SRIYA is not a medical device and does not give medical advice. Always talk to your doctor or midwife about your health and your pregnancy.
+<section class="band">
+  <img class="phone" src="screen-home.jpg" alt="SRIYA Home screen">
+  <div class="t">
+    <div class="kicker">Download</div>
+    <h2 class="serif">Start your journey with SRIYA</h2>
+    <p>Free to download on Google Play. Choose your language, add your due date, and SRIYA is ready to walk with you.</p>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.wkbmpf.sriya">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M4 2.5v19l10-9.5L4 2.5zm11.4 8.2 2.9-2.8L6.6 1.3l8.8 9.4zm0 2.6-8.8 9.4 11.7-6.6-2.9-2.8zm6.1-2.4-2.4-1.4-3 2.9 3 2.9 2.4-1.4c.8-.5.8-1.7 0-3z"/></svg>
+      Get it on Google Play
+    </a>
   </div>
-</main>
+</section>
 
 <footer>
-  <p>&copy; 2026 SRIYA &ndash; Your pregnancy, week by week &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="delete-account.html">Delete Account</a> &middot; <a href="child-safety.html">Child Safety</a> &middot; <a href="mailto:hello@sriya.app">Contact Us</a></p>
-  <p style="font-size:0.75rem;color:var(--white);">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  <div class="fgrid">
+    <div><a class="brand" href="#top" style="margin:0"><img src="logo-circle.png" alt=""><span style="text-shadow:none">SRIYA</span></a>
+      <p style="max-width:300px;line-height:1.6">Pregnancy Tracker &amp; Baby App.<br>Your Motherhood Companion.</p></div>
+    <div><h4>APP</h4>
+      <a href="https://play.google.com/store/apps/details?id=com.wkbmpf.sriya">Google Play</a>
+      <a href="mailto:hello@sriya.app">hello@sriya.app</a></div>
+    <div><h4>LEGAL</h4>
+      <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a>
+      <a href="child-safety.html">Child Safety</a><a href="delete-account.html">Delete Account</a></div>
+    <div><h4>FOLLOW</h4>
+      <a href="https://facebook.com/sriyapregnancyandbabyapp">Facebook</a>
+      <a href="https://instagram.com/sriyapregnancyandbabyapp">Instagram</a>
+      <a href="https://youtube.com/@SRIYAPregnancyAndBabyApp">YouTube</a>
+      <a href="https://linkedin.com/company/sriya-app">LinkedIn</a></div>
+  </div>
+  <div class="copy">© 2026 SRIYA. All rights reserved.<br><span style="font-size:12px">Google Play and the Google Play logo are trademarks of Google LLC.</span></div>
 </footer>
 
+<script>
+  // Swipe cards: move with the arrows, the dots follow, and they slide
+  // on their own every 5 seconds (stops while she is touching them).
+  const track=document.getElementById('track'),cards=[...track.children],dots=document.getElementById('dots');
+  cards.forEach(()=>dots.appendChild(document.createElement('i')));
+  function current(){const x=track.scrollLeft;let best=0,d=1e9;
+    cards.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft-cards[0].offsetLeft-x);if(dd<d){d=dd;best=i}});return best}
+  function paint(){const i=current();[...dots.children].forEach((d,j)=>d.classList.toggle('on',i===j))}
+  function go(step){let i=current()+step;if(i>=cards.length)i=0;if(i<0)i=cards.length-1;
+    track.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:'smooth'})}
+  track.addEventListener('scroll',()=>requestAnimationFrame(paint));
+  let hold=false;['pointerdown','touchstart','mouseenter'].forEach(e=>track.addEventListener(e,()=>hold=true));
+  ['pointerup','touchend','mouseleave'].forEach(e=>track.addEventListener(e,()=>setTimeout(()=>hold=false,4000)));
+  setInterval(()=>{if(!hold)go(1)},5000);
+  paint();
+</script>
 </body>
 </html>
