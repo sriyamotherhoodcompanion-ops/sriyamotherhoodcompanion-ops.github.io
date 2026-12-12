@@ -59,14 +59,14 @@
         display:flex;align-items:center;justify-content:flex-end}
   .hero::before{content:"";position:absolute;inset:0;
         background:linear-gradient(90deg,rgba(24,61,52,0) 25%,rgba(24,61,52,.55) 55%,rgba(24,61,52,.92) 100%)}
-  .hero .txt{position:absolute;top:0;bottom:0;right:6vw;width:min(560px,44vw);color:#fff}
-  .hero .upper{position:absolute;top:24%;left:0;right:0}
-  .hero h1{font-size:clamp(48px,6.4vw,92px);line-height:1.02;margin:0 0 18px;font-weight:700;
+  .hero .txt{position:relative;width:min(600px,46vw);margin-right:6vw;color:#fff;
+        padding:120px 0 7vh;display:flex;flex-direction:column}
+  .hero h1{font-size:min(6.2vw,10vh);line-height:1.02;margin:0 0 16px;font-weight:700;
         color:var(--orange);text-shadow:0 2px 14px rgba(0,0,0,.55)}
-  .hero p{font-size:19px;line-height:1.6;margin:0 0 28px;opacity:.95}
-  /* "Your Motherhood Companion" sits at the lady's hip level */
-  .hero .partner{position:absolute;top:72%;left:0;right:-4vw;font-size:clamp(40px,4.6vw,68px);
-        font-weight:600;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);line-height:1.15}
+  .hero p{font-size:clamp(15px,1.25vw,19px);line-height:1.6;margin:0 0 24px;opacity:.95}
+  /* "Your Motherhood Companion" sits lower, near the lady's hip level */
+  .hero .partner{margin-top:clamp(28px,9vh,110px);font-size:min(4.4vw,7.5vh);
+        font-weight:600;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);line-height:1.12}
   .play{display:inline-flex;align-items:center;gap:12px;background:var(--orange);color:#fff;text-decoration:none;
         padding:14px 28px;border-radius:40px;font-weight:700;font-size:17px;border:2px solid #fff}
   .play svg{width:22px;height:22px}
@@ -97,6 +97,9 @@
         padding:5px 12px;border-radius:20px;letter-spacing:1px}
   .card h3{font-family:Lora,serif;font-size:26px;margin:12px 0 8px}
   .card p{margin:0;line-height:1.65;font-size:15px}
+  .card ul{list-style:none;padding:0;margin:4px 0 0;columns:2;column-gap:14px;font-size:13.5px}
+  .card li{break-inside:avoid;padding:3px 0 3px 18px;position:relative;line-height:1.35}
+  .card li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:700}
   .dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
   .dots i{width:10px;height:10px;border-radius:50%;background:#cfd8d4;transition:.3s}
   .dots i.on{background:var(--orange);width:26px;border-radius:6px}
@@ -144,9 +147,9 @@
     .nav nav a:not(.btn){display:none}
     .hero{align-items:flex-end;justify-content:center;background-position:20% center}
     .hero::before{background:linear-gradient(180deg,rgba(24,61,52,0) 30%,rgba(24,61,52,.7) 60%,rgba(24,61,52,.97) 100%)}
-    .hero .txt{left:0;right:0;width:auto;text-align:center;padding:0 7vw}
-    .hero .upper{top:auto;bottom:21%}
-    .hero .partner{top:auto;bottom:5%;right:0;font-size:38px}
+    .hero .txt{width:auto;margin:0;text-align:center;padding:52vh 7vw 7vh}
+    .hero h1{font-size:44px}
+    .hero .partner{margin-top:34px;font-size:36px}
     .arrows{display:none}
     .stats{gap:10px;flex-wrap:nowrap}
     .stat{min-width:0;flex:1;padding:14px 6px;font-size:13px}
@@ -198,13 +201,13 @@
   </div>
   <div class="track" id="track">
     <div class="card"><img src="card-home.jpg" alt="Pregnant mother smiling in the street" style="object-position:50% 30%"><div class="body"><span class="tag">HOME</span>
-      <h3>Your week, every day</h3><p>See your week, your due-date countdown, a daily quote and a weekly tip the moment you open SRIYA.</p></div></div>
+      <h3>Your Home</h3><ul><li>Your week, every day</li><li>Due Date Countdown</li><li>Your Plan</li><li>Daily Quote</li><li>Weekly Tip</li><li>My Journey with SRIYA</li></ul></div></div>
     <div class="card"><img src="card-free.jpg" alt="Pregnant mother on a red chair" style="object-position:65% 40%"><div class="body"><span class="tag">FREE</span>
-      <h3>Track your pregnancy</h3><p>Pregnancy tracker, weight and water trackers, kick counter, contraction timer, journal, reminders and hospital bag.</p></div></div>
+      <h3>SRIYA Free Plan</h3><ul><li>Pregnancy Tracker</li><li>Weight Tracker</li><li>Water Tracker</li><li>Kick Counter</li><li>Contraction Timer</li><li>Symptoms Logger</li><li>My Journal</li><li>Reminder</li><li>Special Days</li><li>Partner Mode</li><li>My Contacts</li><li>Emergency Contacts</li><li>Hospital Bag</li><li>Events &amp; Celebrations</li></ul></div></div>
     <div class="card"><img src="card-paid.jpg" alt="Pregnant mothers on exercise balls"><div class="body"><span class="tag">PAID</span>
-      <h3>Feel your best</h3><p>Sleep and mood charts, baby size, fetal movement charts, personalised meal plans, AI daily advice and soft music.</p></div></div>
+      <h3>SRIYA Paid Plan</h3><ul><li>Blood Pressure Tracker</li><li>Blood Sugar Tracker</li><li>Sleep Tracker</li><li>Mood Chart</li><li>Baby Size</li><li>Fetal Movement Charts</li><li>AI Daily Advice</li><li>Personalized Meal Plans</li><li>Share Milestones</li><li>Export Journal as PDF</li><li>Medical Records Storage</li><li>Birth Certificate Guide</li><li>Background Music</li></ul></div></div>
     <div class="card"><img src="card-premium.jpg" alt="Two pregnant mothers holding flowers"><div class="body"><span class="tag">PREMIUM</span>
-      <h3>Keep the memories</h3><p>Words for My Baby, a keepsake Baby Book, 3D baby growth and a friendly chat with other mothers.</p></div></div>
+      <h3>SRIYA Premium Plan</h3><ul><li>Words for My Baby</li><li>Baby Book</li><li>3D Baby Growth</li><li>Chat with Mothers</li><li>AI Q&amp;A</li><li>Dark Mode</li><li>Export Medical Reports</li><li>Languages</li></ul></div></div>
     <div class="card"><img src="card-profile.jpg" alt="Pregnant mother in a garden" style="object-position:72% 40%"><div class="body"><span class="tag">FOR EVERY MOTHER</span>
       <h3>In your language</h3><p>සිංහල, English, Español, Français, Deutsch, Русский, العربية, हिन्दी, 中文 and 日本語.</p></div></div>
   </div>
@@ -215,19 +218,11 @@
   <div class="center"><div class="kicker">Plans</div><h2 class="serif">Free to start, more when you need it</h2></div>
   <div class="plans">
     <div class="plan"><h3>Free</h3><div class="tl">Essential features for your journey</div><span class="price">Free</span>
-      <ul><li>Pregnancy Tracker</li><li>Water &amp; Symptom Tracking</li><li>Kick Counter</li><li>Journal &amp; Reminders</li>
-      <li>Special Days Calendar</li><li>Weight Tracker</li><li>Contraction Timer</li><li>Partner Mode</li>
-      <li>My Contacts: up to 25 important numbers with photos</li><li>Emergency alert to 3 starred contacts, with your location</li>
-      <li>10 languages</li></ul></div>
-    <div class="plan"><h3>Paid</h3><div class="tl">Advanced features for your journey</div><span class="price">Monthly, Annual or Lifetime</span>
-      <ul><li>Everything in Free plan</li><li>Blood Pressure &amp; Blood Sugar Tracking</li><li>Sleep Tracker &amp; Mood Chart</li>
-      <li>Personalized Meal Plans</li><li>AI Daily Advice</li><li>Baby Size &amp; Fetal Movement Charts</li><li>Medical Records Storage</li>
-      <li>Journal PDF Export</li><li>Share Milestones</li><li>Background Music</li><li>Choice of Reminder Sounds</li><li>Birth Certificate Guide</li></ul></div>
-    <div class="plan"><h3>Premium</h3><div class="tl">Every feature for your journey</div><span class="price">Monthly, Annual or Lifetime</span>
-      <ul><li>Everything in Free and Paid plans</li><li>Dark Mode</li><li>AI Q&amp;A</li><li>Chat with Mothers</li><li>3D Baby Growth Viewer</li>
-      <li>Upload Your Own Background Music</li><li>Export Medical Reports as PDF</li>
-      <li>Words for My Baby: letters, poems and prayers as a keepsake PDF</li>
-      <li>Baby Book (Premium Lifetime): birth story, family tree, milestones and monthly photos</li></ul></div>
+      <ul><li>Pregnancy Tracker</li><li>Weight Tracker</li><li>Water Tracker</li><li>Kick Counter</li><li>Contraction Timer</li><li>Symptoms Logger</li><li>My Journal</li><li>Reminder</li><li>Special Days</li><li>Partner Mode</li><li>My Contacts</li><li>Emergency Contacts</li><li>Hospital Bag</li><li>Events &amp; Celebrations</li></ul></div>
+    <div class="plan"><h3>Paid</h3><div class="tl">Everything in Free, plus</div><span class="price">Monthly, Annual or Lifetime</span>
+      <ul><li>Blood Pressure Tracker</li><li>Blood Sugar Tracker</li><li>Sleep Tracker</li><li>Mood Chart</li><li>Baby Size</li><li>Fetal Movement Charts</li><li>AI Daily Advice</li><li>Personalized Meal Plans</li><li>Share Milestones</li><li>Export Journal as PDF</li><li>Medical Records Storage</li><li>Birth Certificate Guide</li><li>Background Music</li></ul></div>
+    <div class="plan"><h3>Premium</h3><div class="tl">Everything in Free and Paid, plus</div><span class="price">Monthly, Annual or Lifetime</span>
+      <ul><li>Words for My Baby</li><li>Baby Book</li><li>3D Baby Growth</li><li>Chat with Mothers</li><li>AI Q&amp;A</li><li>Dark Mode</li><li>Export Medical Reports</li><li>Languages</li></ul><p style="font-size:13px;margin:10px 0 0;opacity:.8">Baby Book comes with Premium Lifetime.</p></div>
   </div>
   <p class="note">Prices are shown in your own currency in the app and on Google Play.</p>
   <div class="steps-card"><h3>How to upgrade</h3>
