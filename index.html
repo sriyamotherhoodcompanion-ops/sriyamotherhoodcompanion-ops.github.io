@@ -47,7 +47,7 @@
 
   /* ---------- top bar ---------- */
   .nav{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;
-       justify-content:space-between;padding:18px 5vw}
+       justify-content:space-between;padding:36px 5vw}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
   .brand img{width:48px;height:48px}
   .brand span{color:var(--orange);font-weight:700;font-size:22px;letter-spacing:4px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
@@ -67,6 +67,7 @@
   /* "Your Motherhood Companion" sits lower, near the lady's hip level */
   .hero .partner{margin-top:clamp(28px,9vh,110px);font-size:min(4.4vw,7.5vh);
         font-weight:600;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);line-height:1.12}
+  .hero .cta{margin-top:26px}
   .play{display:inline-flex;align-items:center;gap:12px;background:var(--orange);color:#fff;text-decoration:none;
         padding:14px 28px;border-radius:40px;font-weight:700;font-size:17px;border:2px solid #fff}
   .play svg{width:22px;height:22px}
@@ -144,10 +145,11 @@
 
   /* ---------- phones ---------- */
   @media (max-width:760px){
+    .nav{padding:26px 5vw}
     .nav nav a:not(.btn){display:none}
-    .hero{align-items:flex-end;justify-content:center;background-position:20% center}
+    .hero{align-items:flex-end;justify-content:center;background-position:18% top}
     .hero::before{background:linear-gradient(180deg,rgba(24,61,52,0) 30%,rgba(24,61,52,.7) 60%,rgba(24,61,52,.97) 100%)}
-    .hero .txt{width:auto;margin:0;text-align:center;padding:52vh 7vw 7vh}
+    .hero .txt{width:auto;margin:0;text-align:center;padding:46vh 7vw 7vh}
     .hero h1{font-size:44px}
     .hero .partner{margin-top:34px;font-size:36px}
     .arrows{display:none}
@@ -174,12 +176,15 @@
     <div class="upper">
       <h1 class="serif">“I'm pregnant”</h1>
       <p>SRIYA walks with you week by week – your baby, your body, your journal and your memories, in 10 languages.</p>
+      
+    </div>
+    <div class="partner serif">Your Motherhood Companion</div>
+    <div class="cta">
       <a class="play" href="https://play.google.com/store/apps/details?id=com.wkbmpf.sriya">
         <svg viewBox="0 0 24 24" fill="#fff"><path d="M4 2.5v19l10-9.5L4 2.5zm11.4 8.2 2.9-2.8L6.6 1.3l8.8 9.4zm0 2.6-8.8 9.4 11.7-6.6-2.9-2.8zm6.1-2.4-2.4-1.4-3 2.9 3 2.9 2.4-1.4c.8-.5.8-1.7 0-3z"/></svg>
         Get it on Google Play
       </a>
     </div>
-    <div class="partner serif">Your Motherhood Companion</div>
   </div>
 </section>
 
